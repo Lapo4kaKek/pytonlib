@@ -22,6 +22,7 @@ from copy import deepcopy
 
 logger = logging.getLogger(__name__)
 
+MC_SHARD = -(1 << 63)  # -9223372036854775808
 
 class TonlibClient:
     def __init__(self,
@@ -751,7 +752,8 @@ class TonlibClient:
         src = detect_address(source)
         dest = detect_address(destination)
         workchain = dest["raw_form"].split(":")[0]
-        shards = await self.get_shards(lt=int(creation_lt))
+        # shards = await self.get_shards(lt=int(creation_lt))
+        shards = {'shards': [{'shard': MC_SHARD}]} if workchain == '-1' else await self.get_shards(lt=int(creation_lt))
 
         for shard_data in shards['shards']:
             shardchain = shard_data['shard']
@@ -790,7 +792,8 @@ class TonlibClient:
         src = detect_address(source)
         dest = detect_address(destination)
         workchain = src["raw_form"].split(":")[0]
-        shards = await self.get_shards(lt=int(creation_lt))
+        # shards = await self.get_shards(lt=int(creation_lt))
+        shards = {'shards': [{'shard': MC_SHARD}]} if workchain == '-1' else await self.get_shards(lt=int(creation_lt))
 
         for shard_data in shards['shards']:
             shardchain = shard_data['shard']
